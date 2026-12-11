@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СТОП-КВЕСТ — Навигатор безопасных решений</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="intro-overlay" class="intro-overlay">
+        <div id="intro-step-1" class="intro-calligraphy">
+            <span class="sparkle-draw">✦</span>
+            <span class="script-word">Стоп-Квест</span>
+        </div>
+        <div id="intro-step-2" class="intro-slogan">
+            <span>Стоп-Квест</span>
+            <span class="glow-reveal">защищает тебя</span>
+        </div>
+    </div>
+
+    <canvas id="starfield"></canvas>
+
+    <div class="ghost-hud hud-left-1">
+        <div class="gh-title">🛡️ Shields</div>
+        <div class="gh-row"><span>Anti-Scam</span><span>100%</span></div>
+        <div class="gh-row"><span>Privacy Lock</span><span>ON</span></div>
+        <div class="gh-row"><span>Data Logs</span><span>0 KB</span></div>
+    </div>
+
+    <div class="ghost-hud hud-left-2">
+        <div class="gh-title">⌨️ Quick Actions</div>
+        <div class="gh-row"><span>Выбор риска</span><span>[CLICK]</span></div>
+        <div class="gh-row"><span>Экстренно</span><span>[112]</span></div>
+    </div>
+
+    <div class="ghost-hud hud-right-1">
+        <div class="gh-title">🧪 Status</div>
+        <div class="gh-row"><span>Анонимность</span><span>Active</span></div>
+        <div class="gh-row"><span>Сценарии</span><span>15 / 15</span></div>
+    </div>
+
+    <div class="ghost-hud hud-right-2">
+        <div class="gh-title">📍 Safe Points</div>
+        <div class="gh-row"><span>Родители</span><span>Доверие</span></div>
+        <div class="gh-row"><span>Служба 112</span><span>24/7</span></div>
+    </div>
+
+    <header class="top-navbar">
+        <div class="nav-container">
+            <div class="brand" onclick="goHome()">
+                <span class="sparkle">✦</span>
+                <span class="brand-name">СТОП-КВЕСТ</span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#gui-workspace" onclick="goHome()">Сценарии</a>
+                <a href="#features-bento">Возможности</a>
+                <a href="#faq-section">Памятка</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn-sos-nav" onclick="showScreen('screen-emergency')">
+                    <span class="red-dot"></span> Угрожают · 112
+                </button>
+                <a href="#gui-workspace" class="btn-white-pill" onclick="goHome()">Начать ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero-area" class="hero-section">
+        <h1 class="serif-hero">Стоп-Квест<br>защищает тебя</h1>
+        <p class="hero-desc">
+            Интерактивный навигатор безопасных решений для школьников с понятными алгоритмами, 
+            мгновенной проверкой угроз и полным отсутствием сбора личных данных.
+        </p>
+        <div class="hero-cta">
+            <a href="#gui-workspace" class="btn-white-pill large-pill">Выбрать ситуацию ↗</a>
+        </div>
+    </section>
+
+    <main id="gui-workspace" class="workspace-wrapper">
+        <div id="screen-start" class="system-window spotlight-group">
+            <aside class="win-sidebar">
+                <div class="win-logo">
+                    <span class="sparkle">✦</span>
+                    <span>System Safety</span>
+                </div>
+
+                <div class="win-group">Категории рисков</div>
+                <button class="win-cat active" data-cat="all">
+                    <span>⊞ Все ситуации</span>
+                    <span class="win-pill">15</span>
+                </button>
+                <button class="win-cat" data-cat="money">
+                    <span>💳 Деньги и карты</span>
+                    <span class="win-pill">5</span>
+                </button>
+                <button class="win-cat" data-cat="social">
+                    <span>🎮 Игры и чаты</span>
+                    <span class="win-pill">6</span>
+                </button>
+                <button class="win-cat" data-cat="danger">
+                    <span>⚠️ Шантаж и угрозы</span>
+                    <span class="win-pill">4</span>
+                </button>
+
+                <div class="win-group mt-auto">Режим работы</div>
+                <button class="win-cat" onclick="showScreen('screen-emergency')">
+                    <span>🚨 Экстренно 112</span>
+                </button>
+
+                <div class="win-user-card">
+                    <div class="user-avatar">S</div>
+                    <div class="user-meta">
+                        <div class="u-name">Ученик 6–8 кл.</div>
+                        <div class="u-url">100% анонимно</div>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="win-content">
+                <div class="win-topbar">
+                    <div class="win-breadcrumb">
+                        <span class="muted">⊞</span>
+                        <span id="current-cat-name">Все ситуации</span>
+                    </div>
+                    <div class="win-search-fake">
+                        <span>Выбери похожий случай</span>
+                        <span class="kbd-tag">2 клика</span>
+                    </div>
+                </div>
+
+                <div id="scenarios-list" class="win-grid"></div>
+            </div>
+        </div>
+        <div id="screen-question" class="system-window single-view hidden">
+            <div class="win-topbar">
+                <button class="win-back" onclick="goHome()">← Назад к категориям</button>
+                <span class="kbd-tag" id="q-badge">S01</span>
+            </div>
+            <div class="win-inner-body">
+                <div class="q-title-row">
+                    <span id="q-emoji" class="q-ico">🛡️</span>
+                    <span class="muted-mono">Шаг 1 из 2 · Уточнение</span>
+                </div>
+                <h2 id="q-title" class="win-h2">Заголовок</h2>
+                <p id="q-intro" class="win-p">Описание ситуации...</p>
+
+                <div class="win-divider"></div>
+
+                <h3 id="q-text" class="win-h3">Вопрос?</h3>
+                <div id="answers-container" class="win-answers"></div>
+            </div>
+        </div>
+
+        <div id="screen-result" class="system-window single-view hidden">
+            <div class="win-topbar">
+                <button class="win-back" onclick="goHome()">← В главное меню</button>
+                <span class="kbd-tag ok-badge">SAFE PROTOCOL</span>
+            </div>
+            <div class="win-inner-body">
+                <h2 class="win-h2">Безопасный план действий</h2>
+                
+                <div class="spotlight-card result-card-box">
+                    <p id="res-text" class="res-paragraph">Рекомендация...</p>
+                </div>
+
+                <div class="spotlight-card adult-card-box">
+                    <div class="adult-head">🗣️ Обязательно расскажи взрослому</div>
+                    <p>Поделись ситуацией с родителями, учителем или тем, кому доверяешь. Тебя не будут ругать — твоя безопасность важнее всего.</p>
+                </div>
+
+                <div class="dev-note-line">
+                    <span class="kbd-tag">Важно</span>
+                    <span id="res-note">Примечание...</span>
+                </div>
+
+                <div class="win-actions-row">
+                    <button class="btn-white-pill" onclick="copyMemo()">📋 Скопировать для родителей</button>
+                    <button class="btn-dark-pill" onclick="saveMemo()">📥 Скачать памятку (.txt)</button>
+                    <button class="btn-ghost-pill" onclick="goHome()">🔄 Начать заново</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-emergency" class="system-window single-view hidden">
+            <div class="win-topbar">
+                <button class="win-back" onclick="goHome()">← Вернуться в навигатор</button>
+                <span class="kbd-tag danger-badge">SOS · 112</span>
+            </div>
+            <div class="win-inner-body center-align">
+                <div class="sos-big">🚨</div>
+                <h2 class="win-h2">Экстренная помощь</h2>
+                <p id="emergency-text" class="win-p">Если сейчас угрожают жизни/здоровью или найден подозрительный предмет: отойти в безопасное место, сообщить взрослому, звонить 112.</p>
+                <a href="tel:112" class="btn-sos-big">📞 Позвонить 112</a>
+            </div>
+        </div>
+    </main>
+
+    <section id="features-bento" class="section-block">
+        <div class="section-head">
+            <h2>Принципы защиты</h2>
+            <p>Тщательно продуманный алгоритм: быстрая реакция, отсутствие стыда и полная анонимность.</p>
+        </div>
+
+        <div class="bento-grid spotlight-group">
+            <div class="spotlight-card bento-item">
+                <div class="bento-visual">🔒 0 KB DATA</div>
+                <h3><span class="num">01</span> Полная анонимность</h3>
+                <p>Никаких форм ввода, телефонов, паролей и переписок. Выбор никуда не отправляется.</p>
+            </div>
+            <div class="spotlight-card bento-item">
+                <div class="bento-visual">⚡ 2 CLICKS</div>
+                <h3><span class="num">02</span> Решение за 2 нажатия</h3>
+                <p>В стрессовой ситуации некогда читать длинные статьи — только чёткий порядок действий.</p>
+            </div>
+            <div class="spotlight-card bento-item">
+                <div class="bento-visual">🤝 NO BLAME</div>
+                <h3><span class="num">03</span> Помощь без осуждения</h3>
+                <p>Даже если ты уже перевёл деньги или нажал на ссылку — навигатор подскажет, как всё исправить.</p>
+            </div>
+            <div class="spotlight-card bento-item">
+                <div class="bento-visual">🚨 112 SOS</div>
+                <h3><span class="num">04</span> Экстренный протокол</h3>
+                <p>При прямой угрозе жизни или подозрительном предмете мгновенно выводит инструкцию и связь со службами.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq-section" class="section-block">
+        <div class="section-head">
+            <h2>Нужна помощь?</h2>
+            <p>Главные правила безопасности, которые стоит запомнить каждому школьнику.</p>
+        </div>
+
+        <div class="faq-grid spotlight-group">
+            <details class="spotlight-card faq-box">
+                <summary><span class="faq-num">01</span> Почему нельзя проверять звонящего вопросом «как зовут собаку»? <span class="plus">+</span></summary>
+                <p>Мошенники легко находят клички питомцев и имена друзей в соцсетях. Всегда клади трубку и сам перезванивай родственнику по сохранённому номеру.</p>
+            </details>
+            <details class="spotlight-card faq-box">
+                <summary><span class="faq-num">02</span> Что такое дропперство и почему это опасно? <span class="plus">+</span></summary>
+                <p>Это когда тебя просят оформить карту или пересылать через неё чужие деньги за процент. За это грозит блокировка счетов и серьёзная ответственность.</p>
+            </details>
+            <details class="spotlight-card faq-box">
+                <summary><span class="faq-num">03</span> Что делать, если шантажируют и запрещают говорить взрослым? <span class="plus">+</span></summary>
+                <p>Никогда не плати и не выполняй задания. Безопасность важнее любой тайны — сразу покажи переписку родителям или учителю.</p>
+            </details>
+            <details class="spotlight-card faq-box">
+                <summary><span class="faq-num">04</span> Как правильно сохранить доказательства? <span class="plus">+</span></summary>
+                <p>Не удаляй чат и не пересылай опасные файлы друзьям. Сделай скриншоты переписки и профиля, а затем покажи взрослым или полиции.</p>
+            </details>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p id="disclaimer-text">Навигатор не заменяет экстренные службы, родителей, полицию, банк или психолога.</p>
+    </footer>
+
+    <div id="toast" class="toast-popup">✓ План действий скопирован</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
